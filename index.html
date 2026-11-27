@@ -8,15 +8,14 @@
   <title>Amka na Asante Initiative | Rise. Give Thanks. Become.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Amka na Asante home">
-      <span class="brand-mark"><span>✦</span></span>
-      <span class="brand-name">Amka na <b>Asante</b><small>INITIATIVE</small></span>
+      <img class="brand-logo" src="assets/amka-na-asante-logo.jpg" alt="Amka na Asante Initiative logo">
     </a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav">
@@ -29,7 +28,7 @@
     <section class="hero section-shell">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-dot"></span> A movement for hope & growth</div>
-        <h1>Amka na<br><em>Asante</em></h1>
+        <h1>Rise with hope.<br><em>Live with purpose.</em></h1>
         <p class="hero-lede">A community initiative helping people find strength, support and the courage to become who they’re meant to be.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#departments">Explore our work <span>↗</span></a>
@@ -101,6 +100,13 @@
       <div class="partner-tags"><span>Schools & universities</span><span>Faith-based organisations</span><span>Hospitals & professionals</span><span>NGOs & community groups</span><span>Corporate wellness</span><span>International partners</span></div>
     </section>
 
+    <section class="impact section-shell" id="impact">
+      <div class="impact-card reveal">
+        <div class="impact-copy"><div class="section-kicker">08 / Our promise</div><h2>Small acts of care.<br><em>Meaningful change.</em></h2><p>Every conversation, every act of encouragement and every connection can become the beginning of something better.</p><a class="under-link" href="#connect">Join the movement <span>↗</span></a></div>
+        <div class="impact-visual" aria-label="A community coming together"><span class="impact-ring ring-one"></span><span class="impact-ring ring-two"></span><div class="impact-heart">♡</div><div class="impact-chip chip-one">Listen with care</div><div class="impact-chip chip-two">Grow together</div><div class="impact-chip chip-three">Choose hope</div></div>
+      </div>
+    </section>
+
     <section class="connect section-shell" id="connect">
       <div class="connect-decoration">✧</div><div class="section-kicker">07 / Take the next step</div><h2>Let’s make room<br>for <em>better days.</em></h2><p>Whether you’re looking for support, hoping to volunteer, or interested in partnering — there’s a place for you in this journey.</p>
       <div class="connect-actions"><a class="button button-primary" href="mailto:hello@amkanaasante.org?subject=Connecting%20with%20Amka%20na%20Asante">Start a conversation <span>↗</span></a><a class="button button-outline" href="#programmes">Explore programmes</a></div>
@@ -108,7 +114,29 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand brand-footer" href="#top"><span class="brand-mark"><span>✦</span></span><span class="brand-name">Amka na <b>Asante</b><small>INITIATIVE</small></span></a><span>© <span id="year"></span> Amka na Asante Initiative. Made with hope.</span><a href="#top" class="back-top">Back to top ↑</a></footer>
+  <footer class="site-footer"><a class="brand brand-footer" href="#top"><img class="brand-logo footer-logo" src="assets/amka-na-asante-logo.jpg" alt="Amka na Asante Initiative logo"></a><span>© <span id="year"></span> Amka na Asante Initiative. Made with hope.</span><a href="#top" class="back-top">Back to top ↑</a></footer>
+  <button class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="appointment-widget" id="appointment-widget">
+    <div class="appointment-panel" id="appointment-panel" hidden>
+      <div class="appointment-panel-head">
+        <div class="appointment-emblem" aria-hidden="true">✦</div>
+        <div><strong>Book an appointment</strong><span>We’re here to listen and support.</span></div>
+        <button class="appointment-close" type="button" aria-label="Close appointment options">×</button>
+      </div>
+      <p class="appointment-note">Reach out to arrange a conversation with Amka na Asante Initiative.</p>
+      <a class="appointment-option appointment-whatsapp" href="https://wa.me/254717217728?text=Hello%20Amka%20na%20Asante%20Initiative%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">
+        <span class="appointment-option-icon" aria-hidden="true">◉</span><span><b>Book via WhatsApp</b><small>Send us a booking request</small></span><span class="appointment-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="appointment-option appointment-call" href="tel:+254717217728">
+        <span class="appointment-option-icon" aria-hidden="true">☎</span><span><b>Call us directly</b><small>+254 717 217728</small></span><span class="appointment-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="appointment-panel-foot">Your first step matters. Reach out today.</div>
+    </div>
+    <button class="appointment-trigger" type="button" aria-expanded="false" aria-controls="appointment-panel">
+      <span class="appointment-trigger-icon" aria-hidden="true">✦</span><span class="appointment-trigger-label">Book an appointment</span><span class="appointment-trigger-chevron" aria-hidden="true">↗</span>
+    </button>
+  </div>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Poster preview" hidden><button class="lightbox-close" aria-label="Close poster preview">×</button><img class="lightbox-image" alt="Expanded campaign poster"><p class="lightbox-caption"></p></div>
   <script src="script.js"></script>
 </body>
 </html>

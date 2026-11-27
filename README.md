@@ -1,17 +1,29 @@
-# Amka na Asante Initiative — Website
+# Amka na Asante Initiative Website
 
-A responsive, motion-rich one-page website built with plain HTML, CSS and JavaScript.
+A responsive, animated static website for Amka na Asante Initiative.
 
-## Preview
-Open `index.html` in a browser. No build tools or dependencies are required.
+## Run locally
 
-## Edit
-- `index.html` — website content and sections
-- `styles.css` — visual design, responsive layout and animations
-- `script.js` — mobile navigation, reveal motion and small interactions
-- `assets/` — supplied Dr Florian photos and Amka na Asante posters
+1. Extract the ZIP archive.
+2. Open `index.html` in a modern browser.
 
-## Before publishing
-1. Confirm the official contact email and replace `hello@amkanaasante.org` in `index.html` if needed.
-2. Confirm wording, programme details and founder title.
-3. Upload the complete folder to your hosting provider (or deploy with a static host such as Vercel / Netlify).
+No build step, package manager, or server is required for the basic website.
+
+## Included
+
+- Responsive navigation and layout
+- Initiative logo, founder photographs and campaign poster assets
+- Three flagship departments and eight flagship programmes
+- Programme rows that expand into a contact invitation
+- Poster gallery lightbox
+- Scroll progress indicator, sticky header, back-to-top control
+- Scroll reveal effects and subtle portrait movement
+- Reduced-motion accessibility support
+
+Fonts use Google Fonts (Manrope and Playfair Display) when an internet connection is available; system fallbacks are included.
+
+## Publishing
+
+Upload the entire `amka-na-asante-website` folder to any static hosting provider such as Vercel, Netlify, GitHub Pages, or a standard web host. Keep the `assets` folder beside `index.html`, `styles.css`, and `script.js`.
+
+Replace the placeholder email address in `index.html` with the initiative's official contact address before publishing.
