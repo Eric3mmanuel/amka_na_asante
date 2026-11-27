@@ -50,3 +50,82 @@ body{font-family:"Manrope",sans-serif;font-size:16px;font-weight:500;line-height
 @keyframes appointmentPanelIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.appointment-widget{right:15px;bottom:15px;gap:10px}.appointment-trigger{min-height:56px;padding:7px 14px 7px 8px;gap:9px;font-size:12px}.appointment-trigger-icon{width:40px;height:40px;font-size:19px}.appointment-trigger-chevron{width:22px;height:22px}.appointment-panel{padding:17px;border-radius:19px}.appointment-panel-head strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.appointment-trigger{animation:none;transition:none}.appointment-panel{animation:none}.appointment-option{transition:none}}
+
+/* Mobile polish: keep floating UI compact and protect the founder portrait. */
+@media (max-width: 700px) {
+  .appointment-widget {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    max-width: calc(100vw - 24px);
+    gap: 8px;
+    transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+  }
+  .appointment-trigger {
+    min-height: 48px;
+    max-width: calc(100vw - 24px);
+    padding: 6px 10px 6px 7px;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0;
+    box-shadow: 0 8px 24px #071d3533, 0 0 0 3px #f4d58b20;
+  }
+  .appointment-trigger-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    font-size: 17px;
+  }
+  .appointment-trigger-label {
+    white-space: normal;
+    line-height: 1.15;
+    max-width: 145px;
+  }
+  .appointment-trigger-chevron {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    font-size: 13px;
+  }
+  .appointment-panel {
+    width: min(320px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 105px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 15px;
+  }
+  .appointment-option { padding: 11px; gap: 9px; }
+  .appointment-option b { font-size: 12px; }
+  .appointment-option small { font-size: 10px; }
+
+  /* The hero cards were intentionally layered over the portrait on desktop.
+     On narrow screens, remove those overlays so the full photo is unobstructed. */
+  .hero-visual .floating-card { display: none; }
+  .hero-visual { overflow: visible; }
+  .photo-frame {
+    width: min(285px, calc(100vw - 64px));
+    height: min(370px, 112vw);
+    transform: none;
+  }
+  .hero-visual { min-height: 390px; height: auto; padding: 12px 0 22px; }
+  .hero-orbit { max-width: calc(100vw - 40px); }
+  .sun-disc { right: 4%; top: 3%; width: 115px; height: 115px; }
+
+  /* Avoid competing fixed controls in the same bottom corner. */
+  .back-to-top { right: auto; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 380px) {
+  .appointment-trigger-label { max-width: 125px; }
+  .appointment-trigger { gap: 6px; }
+  .appointment-trigger-icon { width: 31px; height: 31px; flex-basis: 31px; }
+  .appointment-trigger-chevron { width: 18px; height: 18px; flex-basis: 18px; }
+}
+
+.appointment-widget.mobile-portrait-clear {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+}

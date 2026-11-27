@@ -160,6 +160,25 @@
     }
   });
 
+  // Keep the fixed booking control from covering the founder's portrait on phones.
+  const heroVisualSection = document.querySelector('.hero-visual');
+  const appointmentWidget = document.querySelector('#appointment-widget');
+  if (heroVisualSection && appointmentWidget && 'IntersectionObserver' in window) {
+    const mobilePortraitObserver = new IntersectionObserver(entries => {
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        appointmentWidget.classList.toggle('mobile-portrait-clear', entries[0].isIntersecting);
+      } else {
+        appointmentWidget.classList.remove('mobile-portrait-clear');
+      }
+    }, { threshold: 0.18 });
+    mobilePortraitObserver.observe(heroVisualSection);
+    window.addEventListener('resize', () => {
+      if (!window.matchMedia('(max-width: 700px)').matches) {
+        appointmentWidget.classList.remove('mobile-portrait-clear');
+      }
+    }, { passive: true });
+  }
+
   // Subtle pointer-follow movement on the hero portrait (desktop only)
   const heroVisual = document.querySelector('.hero-visual');
   const heroFrame = document.querySelector('.photo-frame');
